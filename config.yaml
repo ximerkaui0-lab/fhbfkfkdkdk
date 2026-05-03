@@ -1,0 +1,67 @@
+# SentinelFlow Configuration
+# ─────────────────────────────────────────────────────────────────────
+# Copy this file to config.local.yaml and fill in real credentials.
+# Never commit secrets — use environment variable references instead.
+# ─────────────────────────────────────────────────────────────────────
+
+splunk:
+  base_url: "https://splunk.techcorp.example.com:8089"
+  # Use env var SPLUNK_TOKEN or set directly in config.local.yaml
+  token: "${SPLUNK_TOKEN}"
+  verify_ssl: true
+  timeout_seconds: 30
+  notable_index: "notable"
+  lookback_hours: 24
+  max_results: 10000
+
+crowdstrike:
+  base_url: "https://api.crowdstrike.com"
+  client_id: "${CROWDSTRIKE_CLIENT_ID}"
+  client_secret: "${CROWDSTRIKE_CLIENT_SECRET}"
+  timeout_seconds: 30
+  verify_ssl: true
+
+servicenow:
+  base_url: "https://techcorp.service-now.com/api/now"
+  username: "${SERVICENOW_USER}"
+  password: "${SERVICENOW_PASSWORD}"
+  timeout_seconds: 30
+  table: "sn_si_incident"
+
+classification:
+  model_path: "models/rf_classifier.joblib"
+  vectorizer_path: "models/tfidf_vectorizer.joblib"
+  confidence_threshold: 0.85
+  severity_map:
+    P1: "Critical"
+    P2: "High"
+    P3: "Medium"
+    P4: "Low"
+    P5: "Informational"
+  # Minimum confidence for auto-classification; below this → analyst review
+  auto_classify_threshold: 0.70
+
+mitre:
+  attack_data_url: "https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json"
+  cache_ttl_hours: 24
+  local_cache_path: "data/mitre_attack.json"
+
+resilience:
+  max_retries: 5
+  base_delay_seconds: 1.0
+  max_delay_seconds: 60.0
+  circuit_breaker_threshold: 5
+  circuit_breaker_timeout_seconds: 120
+
+logging:
+  level: "INFO"
+  format: "json"
+  output_file: "logs/sentinelflow.log"
+  audit_file: "logs/audit.log"
+  max_bytes: 10485760  # 10 MB
+  backup_count: 10
+
+pipeline:
+  concurrency: 20
+  batch_size: 500
+  dedup_window_minutes: 60
