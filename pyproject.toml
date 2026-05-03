@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sentinelflow"
+version = "1.0.0"
+description = "SOC alert triage automation framework integrating Splunk ES, CrowdStrike Falcon, and MITRE ATT&CK"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+    { name = "TechCorp Security Operations", email = "soc@techcorp.example.com" },
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+dependencies = [
+    "aiohttp>=3.9,<4",
+    "pyyaml>=6.0,<7",
+    "pydantic>=2.5,<3",
+    "scikit-learn>=1.4,<2",
+    "tenacity>=8.2,<9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9",
+    "pytest-asyncio>=0.23,<1",
+    "pytest-cov>=5.0,<6",
+    "aioresponses>=0.7,<1",
+    "ruff>=0.4,<1",
+    "mypy>=1.9,<2",
+    "sphinx>=7.2,<8",
+    "sphinx-rtd-theme>=2.0,<3",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 99
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--cov=sentinelflow --cov-report=term-missing"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sentinelflow"]

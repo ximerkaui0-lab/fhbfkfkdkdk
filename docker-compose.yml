@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  sentinelflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinelflow
+    environment:
+      - SPLUNK_TOKEN=${SPLUNK_TOKEN:-}
+      - CROWDSTRIKE_CLIENT_ID=${CROWDSTRIKE_CLIENT_ID:-}
+      - CROWDSTRIKE_CLIENT_SECRET=${CROWDSTRIKE_CLIENT_SECRET:-}
+      - SERVICENOW_USER=${SERVICENOW_USER:-}
+      - SERVICENOW_PASSWORD=${SERVICENOW_PASSWORD:-}
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./models:/app/models
+      - sentinelflow-logs:/app/logs
+      - sentinelflow-data:/app/data
+    restart: unless-stopped
+
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinelflow-tests
+    command: ["pytest", "--cov=sentinelflow", "--cov-report=term-missing", "-v"]
+    profiles:
+      - testing
+
+volumes:
+  sentinelflow-logs:
+  sentinelflow-data:
